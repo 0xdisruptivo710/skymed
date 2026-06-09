@@ -1,0 +1,84 @@
+---
+// Formulário de orçamento. Sem backend: ao enviar, monta uma mensagem
+// e abre o WhatsApp da SkyMed com os dados preenchidos.
+import { site } from '../data/site';
+---
+
+<form
+  id="quote-form"
+  class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-[0_20px_40px_-15px_rgba(11,42,74,0.1)] border border-[#0B2A4A]/5 text-left"
+  data-phone={site.phoneRaw}
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+    <div>
+      <label class="block text-sm font-bold text-[#0B2A4A] mb-2" for="nome">
+        Nome / Instituição
+      </label>
+      <input
+        type="text"
+        id="nome"
+        name="nome"
+        required
+        autocomplete="name"
+        class="w-full bg-[#F4F6F8] border border-transparent focus:border-[#0B2A4A] focus:bg-white rounded-md px-4 py-3 outline-none transition-all"
+        placeholder="Ex.: Hospital Central / Maria Silva"
+      />
+    </div>
+    <div>
+      <label class="block text-sm font-bold text-[#0B2A4A] mb-2" for="contato">
+        Telefone / E-mail
+      </label>
+      <input
+        type="text"
+        id="contato"
+        name="contato"
+        required
+        class="w-full bg-[#F4F6F8] border border-transparent focus:border-[#0B2A4A] focus:bg-white rounded-md px-4 py-3 outline-none transition-all"
+        placeholder="(00) 00000-0000"
+      />
+    </div>
+  </div>
+  <div class="mb-6">
+    <label class="block text-sm font-bold text-[#0B2A4A] mb-2" for="demanda">
+      Descreva sua necessidade
+    </label>
+    <textarea
+      id="demanda"
+      name="demanda"
+      rows="3"
+      required
+      class="w-full bg-[#F4F6F8] border border-transparent focus:border-[#0B2A4A] focus:bg-white rounded-md px-4 py-3 outline-none transition-all resize-none"
+      placeholder="Ex.: Preciso de calibração para 12 monitores multiparamétricos e 4 desfibriladores."
+    ></textarea>
+  </div>
+  <button
+    type="submit"
+    class="w-full btn-primary text-center px-6 py-4 rounded-md font-bold text-base shadow-[0_4px_14px_0_rgba(253,18,30,0.39)] inline-flex items-center justify-center gap-2"
+  >
+    <i class="ph ph-whatsapp-logo text-xl"></i>
+    Enviar pelo WhatsApp
+  </button>
+  <p class="text-center text-xs text-black/50 mt-4">
+    <i class="ph ph-lock-key mr-1 align-middle"></i>
+    Seus dados são usados apenas para retorno comercial.
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const phone = form.dataset.phone || '';
+    const data = new FormData(form);
+    const nome = (data.get('nome') || '').toString().trim();
+    const contato = (data.get('contato') || '').toString().trim();
+    const demanda = (data.get('demanda') || '').toString().trim();
+    const msg =
+      `Olá, equipe SkyMed!%0A%0A` +
+      `*Nome / Instituição:* ${nome}%0A` +
+      `*Contato:* ${contato}%0A` +
+      `*Necessidade:* ${demanda}%0A%0A` +
+      `Gostaria de solicitar um orçamento.`;
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener');
+  });
+</script>

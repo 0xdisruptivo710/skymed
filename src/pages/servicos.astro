@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { services } from '../data/site';
+---
+
+<Base
+  title="Serviços | SkyMed Engenharia Clínica"
+  description="Manutenção, calibração, gestão em engenharia clínica e locação de equipamentos médicos para hospitais e clínicas."
+>
+  <PageHeader
+    eyebrow="Nossa expertise"
+    title="Serviços de engenharia clínica de ponta a ponta."
+    subtitle="Da manutenção preventiva à locação de equipamentos calibrados — soluções para manter sua operação segura e contínua."
+  />
+
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-20 md:gap-28">
+      {
+        services.map((s, i) => (
+          <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal-up"
+            id={s.slug}
+          >
+            {/* Photo */}
+            <div class:list={['relative', i % 2 === 1 ? 'lg:order-2' : '']}>
+              <img
+                src={s.image}
+                alt={`SkyMed — ${s.title}`}
+                class="rounded-2xl shadow-xl w-full aspect-[4/3] object-cover border border-[#0B2A4A]/10"
+                loading="lazy"
+              />
+              <div class="absolute -bottom-5 -right-5 w-16 h-16 bg-[#0B2A4A] rounded-2xl items-center justify-center shadow-lg hidden md:flex">
+                <i class={`ph ${s.icon} text-3xl text-white`} />
+              </div>
+            </div>
+
+            {/* Text + checklist */}
+            <div class:list={[i % 2 === 1 ? 'lg:order-1' : '']}>
+              <span class="text-[#FD121E] font-bold tracking-widest uppercase text-xs mb-3 block">
+                {`0${i + 1}`} · Serviço
+              </span>
+              <h2 class="text-3xl md:text-4xl font-extrabold mb-5">{s.title}</h2>
+              <p class="text-body text-lg leading-relaxed mb-8">{s.short}</p>
+
+              <h3 class="font-bold text-[#0B2A4A] mb-5 text-sm uppercase tracking-widest">
+                O que está incluso
+              </h3>
+              <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-4">
+                {s.bullets.map((b) => (
+                  <li class="flex items-start gap-3">
+                    <i class="ph-fill ph-check-circle text-[#FD121E] text-xl mt-0.5 shrink-0" />
+                    <span class="text-body">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-[#0B2A4A] py-20 text-center relative overflow-hidden">
+    <div
+      class="absolute inset-0 opacity-[0.05]"
+      style="background-size:40px 40px;background-image:linear-gradient(to right,#fff 1px,transparent 1px),linear-gradient(to bottom,#fff 1px,transparent 1px);"
+    >
+    </div>
+    <div class="max-w-3xl mx-auto px-6 relative z-10 reveal-up">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-5">
+        Não encontrou o que procura?
+      </h2>
+      <p class="text-white/75 text-lg mb-8">
+        Fale com nossa equipe técnica. Montamos a solução de engenharia clínica
+        ideal para a sua instituição.
+      </p>
+      <a
+        href="/contato"
+        class="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 rounded-md font-bold text-base shadow-[0_4px_14px_0_rgba(253,18,30,0.39)]"
+      >
+        Solicitar Orçamento
+        <i class="ph ph-arrow-right font-bold"></i>
+      </a>
+    </div>
+  </section>
+</Base>

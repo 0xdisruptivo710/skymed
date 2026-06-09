@@ -1,0 +1,19 @@
+{
+  "id": "2026-06-08T01-11-48-743Z-skymed-homepage-clean-clinical-b2b-n",
+  "createdAt": "2026-06-08T01:11:48.751Z",
+  "prompt": "SkyMed homepage — clean clinical B2B, navy #0B2A4A + red #FD121E + white + #F4F6F8; hero, stats, 4 services, trust/compliance, about, quote CTA, footer; pt-BR",
+  "mode": null,
+  "url": null,
+  "viewport": "desktop",
+  "repoRoot": "C:\\Users\\Usuario\\Desktop\\Projetos\\SkyMed",
+  "cwd": "C:\\Users\\Usuario\\Desktop\\Projetos\\SkyMed",
+  "requestPath": "C:\\Users\\Usuario\\Desktop\\Projetos\\SkyMed\\.aidesigner\\runs\\2026-06-08T01-11-48-743Z-skymed-homepage-clean-clinical-b2b-n\\request.json",
+  "repoContextPath": "C:\\Users\\Usuario\\Desktop\\Projetos\\SkyMed\\.aidesigner\\runs\\2026-06-08T01-11-48-743Z-skymed-homepage-clean-clinical-b2b-n\\repo-context.json",
+  "designHtmlPath": "C:\\Users\\Usuario\\Desktop\\Projetos\\SkyMed\\.aidesigner\\runs\\2026-06-08T01-11-48-743Z-skymed-homepage-clean-clinical-b2b-n\\design.html",
+  "previewPath": null,
+  "previewError": "Preview rendering requires puppeteer. Install it in the repo or alongside @aidesigner/agent-skills.",
+  "parentRunId": null,
+  "usage": null,
+  "transport": "mcp",
+  "remoteRunId": "0dead965-12bf-4b1b-bda9-e59af5598090"
+}

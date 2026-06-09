@@ -1,0 +1,30 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  text: string;
+  stagger?: string;
+}
+const { icon, title, text, stagger = '' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'group bg-white p-10 md:p-12 border border-[#0B2A4A]/10 rounded-2xl hover-lift relative overflow-hidden reveal-up',
+    stagger,
+  ]}
+>
+  <div
+    class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-[#F4F6F8] rounded-full opacity-50 group-hover:scale-150 transition-transform duration-700 ease-in-out"
+  >
+  </div>
+  <div class="relative z-10 w-14 h-14 bg-[#0B2A4A] rounded-xl flex items-center justify-center mb-8">
+    <i class={`ph ${icon} text-2xl text-white`}></i>
+  </div>
+  <h3 class="text-2xl font-bold mb-4 relative z-10">{title}</h3>
+  <p class="text-body relative z-10">{text}</p>
+  <div
+    class="absolute bottom-0 left-0 w-0 h-1 bg-[#FD121E] group-hover:w-full transition-all duration-500"
+  >
+  </div>
+</div>

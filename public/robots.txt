@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engskymed.com.br/sitemap.xml

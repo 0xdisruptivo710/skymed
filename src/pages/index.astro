@@ -1,0 +1,274 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site, services, differentiators } from '../data/site';
+
+const staggers = ['', 'stagger-1', '', 'stagger-1'];
+---
+
+<Base
+  title="SkyMed | Engenharia Clínica para Hospitais e Clínicas"
+  description="Manutenção, calibração, gestão e locação de equipamentos médicos. Segurança, precisão e conformidade para hospitais e clínicas em Itaboraí/RJ e região, desde 2015."
+>
+  <!-- HERO -->
+  <section class="relative min-h-[100dvh] pt-28 pb-16 flex items-center bg-grid overflow-hidden">
+    <div class="tech-line w-[1px] h-full left-6 lg:left-24 top-0 hidden md:block"></div>
+    <div class="tech-line w-[1px] h-full right-6 lg:right-24 top-0 hidden md:block"></div>
+
+    <div
+      class="max-w-7xl mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center"
+    >
+      <!-- Text -->
+      <div class="lg:col-span-6 flex flex-col justify-center">
+        <div class="inline-flex items-center gap-2 mb-6 reveal-up">
+          <span class="w-2 h-2 bg-[#FD121E] animate-pulse"></span>
+          <span class="text-xs uppercase tracking-widest font-bold text-[#0B2A4A]">
+            Engenharia Clínica · Itaboraí, RJ
+          </span>
+        </div>
+
+        <h1
+          class="text-[2.5rem] md:text-[3.5rem] lg:text-6xl font-extrabold leading-[1.05] mb-6 reveal-up stagger-1"
+        >
+          Precisão que <br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0B2A4A] to-[#2563EB]">
+            Salva Vidas.
+          </span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-body mb-10 max-w-lg leading-relaxed reveal-up stagger-2">
+          Cuidamos da manutenção, calibração e locação dos equipamentos do seu
+          hospital ou clínica com segurança, rastreabilidade e conformidade —
+          desde {site.foundedYear}.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 reveal-up stagger-3">
+          <a
+            href="/contato"
+            class="btn-primary flex items-center justify-center gap-2 px-8 py-4 rounded-md font-bold text-base shadow-[0_4px_14px_0_rgba(253,18,30,0.39)] hover:shadow-none"
+          >
+            Solicitar Orçamento
+            <i class="ph ph-arrow-right font-bold"></i>
+          </a>
+          <a
+            href="/servicos"
+            class="flex items-center justify-center gap-2 px-8 py-4 rounded-md font-bold text-base text-[#0B2A4A] border border-[#0B2A4A]/20 hover:bg-[#F4F6F8] transition-colors"
+          >
+            Conhecer Serviços
+          </a>
+        </div>
+      </div>
+
+      <!-- Image -->
+      <div class="lg:col-span-6 relative h-[420px] sm:h-[500px] lg:h-[600px] w-full reveal-up stagger-2">
+        <div
+          class="absolute inset-0 bg-[#0B2A4A] rounded-2xl translate-x-4 translate-y-4 lg:translate-x-6 lg:translate-y-6 opacity-[0.04]"
+        >
+        </div>
+        <div
+          class="absolute inset-0 rounded-xl overflow-hidden border border-[#0B2A4A]/10 shadow-2xl bg-white isolate"
+        >
+          <img
+            src="/images/feature-bg.webp"
+            alt="Profissional da SkyMed em atividade de engenharia clínica"
+            class="w-full h-full object-cover opacity-95"
+            loading="eager"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B2A4A]/40 to-transparent"></div>
+
+          <div
+            class="absolute bottom-6 left-6 right-6 md:right-auto bg-white/95 backdrop-blur-md border border-white/20 p-5 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-4"
+          >
+            <div class="w-12 h-12 rounded-full bg-[#E0E7FF] flex items-center justify-center text-[#2563EB]">
+              <i class="ph ph-seal-check text-2xl"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-[#0B2A4A]">Conformidade ANVISA</p>
+              <p class="text-xs text-black/60">Segurança e qualidade</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="bg-[#0B2A4A] border-y border-white/10 relative z-20">
+    <div class="max-w-7xl mx-auto px-6 py-12 md:py-10">
+      <div
+        class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-white/20"
+      >
+        <div class="flex flex-col items-center md:items-start md:px-8 text-center md:text-left reveal-up text-white">
+          <div class="text-4xl md:text-5xl font-extrabold text-[#FD121E] mb-2">
+            <span class="counter" data-target="10" data-suffix="+">0</span>
+          </div>
+          <p class="text-sm font-medium opacity-80 uppercase tracking-widest">Anos de experiência</p>
+        </div>
+
+        <div
+          class="flex flex-col items-center md:items-start md:px-8 text-center md:text-left pt-6 md:pt-0 reveal-up stagger-1 text-white"
+        >
+          <div class="text-4xl md:text-5xl font-extrabold text-[#FD121E] mb-2">
+            <span class="counter" data-target="4">0</span>
+          </div>
+          <p class="text-sm font-medium opacity-80 uppercase tracking-widest">Áreas de especialização</p>
+        </div>
+
+        <div
+          class="flex flex-col items-center md:items-start md:px-8 text-center md:text-left pt-6 md:pt-0 reveal-up stagger-2 text-white"
+        >
+          <div class="text-4xl md:text-5xl font-extrabold text-[#FD121E] mb-2">
+            <span class="counter" data-target="100" data-suffix="%">0</span>
+          </div>
+          <p class="text-sm font-medium opacity-80 uppercase tracking-widest">Foco em segurança</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="servicos" class="bg-[#F4F6F8] py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-16 md:w-2/3 lg:w-1/2 reveal-up">
+        <span class="text-[#FD121E] font-bold tracking-widest uppercase text-sm mb-4 block">
+          Nossa expertise
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-6">Soluções completas em engenharia clínica.</h2>
+        <p class="text-body text-lg">
+          Um portfólio integrado para manter seu parque de equipamentos seguro,
+          calibrado e disponível — do diagnóstico à locação.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {
+          services.map((s, i) => (
+            <ServiceCard icon={s.icon} title={s.title} text={s.short} stagger={staggers[i]} />
+          ))
+        }
+      </div>
+
+      <div class="mt-12 reveal-up">
+        <a
+          href="/servicos"
+          class="inline-flex items-center gap-2 font-bold text-[#0B2A4A] hover:text-[#FD121E] transition-colors"
+        >
+          Ver todos os serviços em detalhe
+          <i class="ph ph-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATORS -->
+  <section id="diferenciais" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-32 reveal-up">
+          <div class="w-16 h-1 bg-[#FD121E] mb-8"></div>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight">
+            Por que confiar <br />na SkyMed.
+          </h2>
+          <p class="text-lg text-body mb-8">
+            Para gestores e diretores clínicos, somos o parceiro técnico que
+            garante a segurança e a continuidade da operação hospitalar.
+          </p>
+          <div class="bg-[#F4F6F8] p-6 rounded-lg border-l-4 border-[#0B2A4A]">
+            <p class="font-bold text-[#0B2A4A] text-sm">Compromisso com a conformidade</p>
+            <p class="text-sm text-black/70 mt-1">
+              Nossos processos seguem as normas técnicas aplicáveis e as boas
+              práticas de engenharia clínica, sempre priorizando a segurança do
+              paciente.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:col-start-7 flex flex-col gap-10">
+          {
+            differentiators.map((d, i) => (
+              <>
+                {i > 0 && <div class="w-full h-px bg-gray-200"></div>}
+                <div class="flex gap-6 reveal-up">
+                  <div class="shrink-0 w-12 h-12 bg-[#F4F6F8] rounded-full flex items-center justify-center text-[#FD121E]">
+                    <i class={`ph-fill ${d.icon} text-2xl`}></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xl font-extrabold mb-2 text-[#0B2A4A]">{d.title}</h4>
+                    <p class="text-body">{d.text}</p>
+                  </div>
+                </div>
+              </>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="sobre" class="bg-[#0B2A4A] text-white py-24 relative overflow-hidden">
+    <div
+      class="absolute right-0 top-0 w-1/2 h-full bg-[#113861] skew-x-12 translate-x-32 hidden lg:block opacity-20"
+    >
+    </div>
+
+    <div
+      class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+    >
+      <div class="relative reveal-up">
+        <img
+          src="/images/destaque.webp"
+          alt="Engenheiro da SkyMed realizando análise técnica de precisão"
+          class="rounded-2xl shadow-2xl relative z-10 w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div
+          class="absolute -bottom-6 -right-6 w-full h-full border-2 border-[#FD121E] rounded-2xl z-0 hidden md:block"
+        >
+        </div>
+      </div>
+
+      <div class="reveal-up stagger-1">
+        <span class="text-[#FD121E] font-bold tracking-widest uppercase text-sm mb-4 block">
+          Sobre a SkyMed
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-white leading-tight">
+          Desde 2015, ao lado da<br /> saúde de Itaboraí.
+        </h2>
+        <p class="text-lg opacity-80 mb-6 leading-relaxed">
+          A SkyMed nasceu em Itaboraí, no Rio de Janeiro, com a missão de oferecer
+          soluções completas em engenharia clínica para hospitais e clínicas, unindo
+          conhecimento técnico e atendimento próximo.
+        </p>
+        <p class="text-lg opacity-80 mb-10 leading-relaxed">
+          Acreditamos que a engenharia, feita com ética e precisão, é uma extensão
+          direta do cuidado com o paciente — garantindo que a equipe clínica tenha
+          sempre os equipamentos certos, funcionando com segurança.
+        </p>
+
+        <a
+          href="/sobre"
+          class="inline-flex items-center gap-2 font-bold text-white hover:text-[#FD121E] transition-colors"
+        >
+          Conheça nossa história
+          <i class="ph ph-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / QUOTE -->
+  <section id="orcamento" class="bg-[#F4F6F8] py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center reveal-up">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-[#0B2A4A]">
+        Precisa de engenharia clínica de confiança?
+      </h2>
+      <p class="text-xl text-body mb-10">
+        Conte para nossa equipe técnica o que você precisa e receba um orçamento
+        sem compromisso.
+      </p>
+      <QuoteForm />
+    </div>
+  </section>
+</Base>

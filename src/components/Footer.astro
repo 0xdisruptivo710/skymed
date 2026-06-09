@@ -1,0 +1,103 @@
+---
+import { site, nav } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[#0B2A4A] text-white pt-20 pb-10 border-t-4 border-[#FD121E]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-2.5 mb-6">
+          <span class="w-9 h-9 bg-white rounded-md flex items-center justify-center">
+            <i class="ph ph-pulse text-[#0B2A4A] text-xl"></i>
+          </span>
+          <span class="font-extrabold text-2xl tracking-tight text-white">SkyMed</span>
+        </div>
+        <p class="text-sm opacity-70 leading-relaxed mb-6">
+          Soluções completas em engenharia clínica para hospitais e clínicas.
+          Confiança, segurança e rastreabilidade desde {site.foundedYear}.
+        </p>
+        <div class="flex gap-4">
+          <a
+            href={site.instagram}
+            aria-label="Instagram"
+            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FD121E] transition-colors"
+          >
+            <i class="ph ph-instagram-logo"></i>
+          </a>
+          <a
+            href={site.linkedin}
+            aria-label="LinkedIn"
+            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FD121E] transition-colors"
+          >
+            <i class="ph ph-linkedin-logo"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <div class="lg:pl-10">
+        <h4 class="font-bold text-lg mb-6 tracking-wide text-white">Navegação</h4>
+        <ul class="space-y-4 text-sm opacity-70">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="hover:text-white hover:opacity-100 transition-opacity">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-bold text-lg mb-6 tracking-wide text-white">Contato</h4>
+        <ul class="space-y-4 text-sm opacity-90">
+          <li class="flex items-start gap-3">
+            <i class="ph ph-envelope-simple text-xl text-[#FD121E] mt-0.5"></i>
+            <a href={`mailto:${site.email}`} class="hover:underline break-all">{site.email}</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="ph ph-phone text-xl text-[#FD121E] mt-0.5"></i>
+            <a href={`tel:+${site.phoneRaw}`} class="font-bold hover:underline">{site.phoneDisplay}</a>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="ph ph-whatsapp-logo text-xl text-[#FD121E] mt-0.5"></i>
+            <a href={site.whatsapp} target="_blank" rel="noopener" class="hover:underline">
+              Falar no WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Location -->
+      <div>
+        <h4 class="font-bold text-lg mb-6 tracking-wide text-white">Onde estamos</h4>
+        <ul class="space-y-4 text-sm opacity-90">
+          <li class="flex items-start gap-3">
+            <i class="ph ph-map-pin-line text-xl text-[#FD121E] mt-0.5 shrink-0"></i>
+            <address class="not-italic opacity-80">
+              {site.address.line1}<br />
+              {site.address.city}<br />
+              {site.address.cep}
+            </address>
+          </li>
+          <li class="flex items-start gap-3">
+            <i class="ph ph-clock text-xl text-[#FD121E] mt-0.5 shrink-0"></i>
+            <span class="opacity-80">{site.hours}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs opacity-50"
+    >
+      <p>&copy; {year} {site.legalName}. Todos os direitos reservados.</p>
+      <p>É proibida a reprodução total ou parcial.</p>
+    </div>
+  </div>
+</footer>

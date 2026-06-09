@@ -1,0 +1,35 @@
+{
+  "id": "2026-06-08T01-11-48-743Z-skymed-homepage-clean-clinical-b2b-n",
+  "createdAt": "2026-06-08T01:11:58.029Z",
+  "repoRoot": "C:\\Users\\Usuario\\Desktop\\Projetos\\SkyMed",
+  "prompt": "SkyMed homepage — clean clinical B2B, navy #0B2A4A + red #FD121E + white + #F4F6F8; hero, stats, 4 services, trust/compliance, about, quote CTA, footer; pt-BR",
+  "targetRouteHint": null,
+  "targetFileHint": null,
+  "detectedFrameworks": [],
+  "componentLibraries": [],
+  "stylingSystems": [],
+  "routeCandidates": [],
+  "tokenSources": [],
+  "componentDirectories": [],
+  "htmlStructure": {
+    "title": "SkyMed | Engenharia Clínica de Excelência",
+    "primaryHeading": "",
+    "sectionCount": 6,
+    "buttonCount": 2,
+    "formCount": 1,
+    "cardLikeCount": 0,
+    "hasNavigation": true,
+    "hasFooter": true,
+    "hasPricingSignals": true,
+    "hasDashboardSignals": false
+  },
+  "recommendations": [
+    "Break the artifact into section-level components before editing details.",
+    "Use the generated preview as the visual truth source while porting the layout."
+  ],
+  "warnings": [
+    "No frontend framework was detected. Validate the target surface manually before porting.",
+    "No obvious route targets were detected. Choose a target file deliberately before editing.",
+    "The artifact includes form markup. Reconnect validation, labels, and submit behavior using repo-native patterns."
+  ]
+}

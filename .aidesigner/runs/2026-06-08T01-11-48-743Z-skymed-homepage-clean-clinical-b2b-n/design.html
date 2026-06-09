@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyMed | Engenharia Clínica de Excelência</title>
+    <meta name="description" content="Manutenção, calibração e locação de equipamentos médicos. Confiança e precisão para hospitais e clínicas. Atendendo Itaboraí, RJ e região desde 2015.">
+
+    <!--
+        // AESTHETIC_DNA
+        // paradigim: B2B Institutional / Technical Accuracy Lab
+        // palette: Navy (#0B2A4A), Red (#FD121E), Light Gray (#F4F6F8), White (#FFFFFF)
+        // geometry: Precise grids, 1px borders, generous whitespace, clinical structure
+    -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        :root {
+            --color-navy: #0B2A4A;
+            --color-red: #FD121E;
+            --color-gray: #F4F6F8;
+            --color-black: #1A1A1A;
+            --color-white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: var(--color-white);
+            color: var(--color-black);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography overrides for extreme precision */
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--color-navy);
+            letter-spacing: -0.02em;
+        }
+
+        .text-body {
+            color: var(--color-black);
+            opacity: 0.85;
+        }
+
+        /* Custom Selection */
+        ::selection {
+            background-color: var(--color-navy);
+            color: var(--color-white);
+        }
+
+        /* Technical Background Grid pattern */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(11, 42, 74, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(11, 42, 74, 0.03) 1px, transparent 1px);
+        }
+
+        /* Motion & Interaction */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(11, 42, 74, 0.1);
+        }
+
+        /* Abstract structural lines */
+        .tech-line {
+            position: absolute;
+            background: var(--color-navy);
+            opacity: 0.1;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-1 { transition-delay: 100ms; }
+        .stagger-2 { transition-delay: 200ms; }
+        .stagger-3 { transition-delay: 300ms; }
+        .stagger-4 { transition-delay: 400ms; }
+
+        /* Custom Button */
+        .btn-primary {
+            background-color: var(--color-red);
+            color: var(--color-white);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: all 0.5s ease;
+        }
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Interactive Nav Link */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -4px; left: 0;
+            background-color: var(--color-red);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Header Scroll State */
+        .header-scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(11, 42, 74, 0.05);
+            border-bottom-color: transparent;
+        }
+    </style>
+</head>
+<body class="relative overflow-x-hidden">
+
+    <!-- HEADER / NAV -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 border-b border-[#0B2A4A]/10 bg-[#FFFFFF] transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-[#0B2A4A] rounded-sm flex items-center justify-center relative overflow-hidden">
+                    <span class="absolute w-full h-[2px] bg-[#FD121E] top-0 left-0 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></span>
+                    <i class="ph ph-heartbeat text-white text-xl"></i>
+                </div>
+                <span class="font-bold text-2xl tracking-tight text-[#0B2A4A]">SkyMed</span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-[#0B2A4A]">
+                <a href="#servicos" class="nav-link transition-colors hover:text-[#FD121E]">Serviços</a>
+                <a href="#diferenciais" class="nav-link transition-colors hover:text-[#FD121E]">Conformidade</a>
+                <a href="#sobre" class="nav-link transition-colors hover:text-[#FD121E]">Sobre Nós</a>
+                <a href="#contato" class="nav-link transition-colors hover:text-[#FD121E]">Contato</a>
+            </nav>
+
+            <!-- CTA -->
+            <div class="hidden md:block">
+                <a href="#orcamento" class="btn-primary inline-flex items-center justify-center px-6 py-2.5 rounded-md text-sm font-bold shadow-[0_4px_14px_0_rgba(253,18,30,0.39)]">
+                    Solicitar Orçamento
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-[#0B2A4A] align-middle focus:outline-none" aria-label="Abrir menu">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[100dvh] pt-28 pb-16 flex items-center bg-grid overflow-hidden">
+            <!-- Decorative Structural Lines -->
+            <div class="tech-line w-[1px] h-full left-6 lg:left-24 top-0 hidden md:block"></div>
+            <div class="tech-line w-[1px] h-full right-6 lg:right-24 top-0 hidden md:block"></div>
+
+            <div class="max-w-7xl mx-auto px-6 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                <!-- Text Area -->
+                <div class="lg:col-span-6 flex flex-col justify-center">
+                    <div class="inline-flex items-center gap-2 mb-6 reveal-up">
+                        <span class="w-2 h-2 bg-[#FD121E] animate-pulse"></span>
+                        <span class="text-xs uppercase tracking-widest font-bold text-[#0B2A4A]">Engenharia Clínica Itaboraí, RJ</span>
+                    </div>
+
+                    <h1 class="text-[2.5rem] md:text-[3.5rem] lg:text-6xl font-extrabold leading-[1.05] mb-6 reveal-up stagger-1">
+                        Precisão que <br />
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0B2A4A] to-[#2563EB]">Salva Vidas.</span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-body mb-10 max-w-lg leading-relaxed reveal-up stagger-2">
+                        Garantimos a operação contínua e a calibração exata do seu parque tecnológico hospitalar. Segurança, rastreabilidade e conformidade rigorosa desde 2015.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 reveal-up stagger-3">
+                        <a href="#orcamento" class="btn-primary flex items-center justify-center gap-2 px-8 py-4 rounded-md font-bold text-base shadow-[0_4px_14px_0_rgba(253,18,30,0.39)] hover:shadow-none">
+                            Solicitar Orçamento
+                            <i class="ph ph-arrow-right font-bold"></i>
+                        </a>
+                        <a href="#servicos" class="flex items-center justify-center gap-2 px-8 py-4 rounded-md font-bold text-base text-[#0B2A4A] border border-[#0B2A4A]/20 hover:bg-[#F4F6F8] transition-colors">
+                            Conhecer Serviços
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image / Abstract Composition -->
+                <div class="lg:col-span-6 relative h-[500px] lg:h-[600px] w-full reveal-up stagger-2">
+                    <div class="absolute inset-0 bg-[#0B2A4A] rounded-2xl transform translate-x-4 translate-y-4 lg:translate-x-6 lg:translate-y-6 opacity-[0.03]"></div>
+                    <div class="absolute inset-0 rounded-xl overflow-hidden border border-[#0B2A4A]/10 shadow-2xl bg-white isolate">
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80" alt="Profissional operando equipamento de alta precisão em laboratório" class="w-full h-full object-cover opacity-90 pb-mix-blend-multiply">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0B2A4A]/40 to-transparent"></div>
+
+                        <!-- Floating Badge -->
+                        <div class="absolute bottom-6 left-6 right-6 md:right-auto bg-white/95 backdrop-blur-md border border-white/20 p-5 rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-[#E0E7FF] flex items-center justify-center text-[#2563EB]">
+                                <i class="ph ph-seal-check text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-[#0B2A4A]">Padrão ANVISA</p>
+                                <p class="text-xs text-black/60">Conformidade Metrológica</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS BAR (Meso-Architecture Data Density) -->
+        <section class="bg-[#0B2A4A] border-y border-white/10 relative z-20">
+            <div class="max-w-7xl mx-auto px-6 py-12 md:py-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 divide-y md:divide-y-0 md:divide-x divide-white/20">
+
+                    <div class="flex flex-col items-center md:items-start md:px-8 first:pl-0 text-center md:text-left reveal-up text-white">
+                        <div class="text-4xl md:text-5xl font-extrabold text-[#FD121E] mb-2 flex items-baseline gap-1">
+                            <span class="counter" data-target="10">0</span><span class="text-3xl">+</span>
+                        </div>
+                        <p class="text-sm font-medium opacity-80 uppercase tracking-widest pl-1">Anos de Experiência</p>
+                    </div>
+
+                    <div class="flex flex-col items-center md:items-start md:px-8 text-center md:text-left pt-6 md:pt-0 reveal-up stagger-1 text-white">
+                        <div class="text-4xl md:text-5xl font-extrabold text-[#FD121E] mb-2 flex items-baseline gap-1">
+                            <span class="counter" data-target="15000">0</span><span class="text-3xl">+</span>
+                        </div>
+                        <p class="text-sm font-medium opacity-80 uppercase tracking-widest pl-1">Equipamentos Gerenciados</p>
+                    </div>
+
+                    <div class="flex flex-col items-center md:items-start md:px-8 text-center md:text-left pt-6 md:pt-0 reveal-up stagger-2 text-white">
+                        <div class="text-4xl md:text-5xl font-extrabold text-[#FD121E] mb-2 flex items-baseline gap-1">
+                            <span class="counter" data-target="4">0</span><span class="text-3xl">h</span>
+                        </div>
+                        <p class="text-sm font-medium opacity-80 uppercase tracking-widest pl-1">SLA de Resposta Crítica</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section id="servicos" class="bg-[#F4F6F8] py-24 relative">
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="mb-16 md:w-1/2 reveal-up">
+                    <span class="text-[#FD121E] font-bold tracking-widest uppercase text-sm mb-4 block">Nossa Expertise</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-6">Soluções Integradas de Engenharia.</h2>
+                    <p class="text-body text-lg">Avaliamos, ajustamos e operamos o fluxo vital do seu maquinário clínico. Um portfólio completo para a segurança dos seus pacientes e gestores.</p>
+                </div>
+
+                <!-- 2x2 Asymmetric Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 relative">
+
+                    <!-- Card 1 -->
+                    <div class="group bg-white p-10 md:p-12 border border-[#0B2A4A]/10 rounded-2xl hover-lift relative overflow-hidden reveal-up">
+                        <!-- Abstract overlay -->
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-[#F4F6F8] rounded-full opacity-50 group-hover:scale-150 transition-transform duration-700 ease-in-out"></div>
+                        <div class="relative z-10 w-14 h-14 bg-[#0B2A4A] rounded-xl flex items-center justify-center mb-8">
+                            <i class="ph ph-wrench text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 relative z-10">Manutenção Especializada</h3>
+                        <p class="text-body relative z-10">Corretiva e preventiva pautada em normas técnicas vigentes. Restabelecimento ágil da operação para evitar hiatos no atendimento hospitalar.</p>
+                        <div class="absolute bottom-0 left-0 w-0 h-1 bg-[#FD121E] group-hover:w-full transition-all duration-500"></div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group bg-white p-10 md:p-12 border border-[#0B2A4A]/10 rounded-2xl hover-lift relative overflow-hidden reveal-up stagger-1">
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-[#F4F6F8] rounded-full opacity-50 group-hover:scale-150 transition-transform duration-700 ease-in-out"></div>
+                        <div class="relative z-10 w-14 h-14 bg-[#0B2A4A] rounded-xl flex items-center justify-center mb-8">
+                            <i class="ph ph-activity text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 relative z-10">Calibração de Precisão</h3>
+                        <p class="text-body relative z-10">Adequação metrológica e rastreabilidade certificada (RBC). Asseguramos que os parâmetros físicos emitidos pelos equipamentos sejam absolutos.</p>
+                        <div class="absolute bottom-0 left-0 w-0 h-1 bg-[#FD121E] group-hover:w-full transition-all duration-500"></div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group bg-white p-10 md:p-12 border border-[#0B2A4A]/10 rounded-2xl hover-lift relative overflow-hidden reveal-up">
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-[#F4F6F8] rounded-full opacity-50 group-hover:scale-150 transition-transform duration-700 ease-in-out"></div>
+                        <div class="relative z-10 w-14 h-14 bg-[#0B2A4A] rounded-xl flex items-center justify-center mb-8">
+                            <i class="ph ph-users-three text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 relative z-10">Gestão em Engenharia Clínica</h3>
+                        <p class="text-body relative z-10">Governança completa do parque tecnológico. Inventário, análise de ciclo de vida e planejamento estratégico para otimização de OPEX/CAPEX hospitalar.</p>
+                        <div class="absolute bottom-0 left-0 w-0 h-1 bg-[#FD121E] group-hover:w-full transition-all duration-500"></div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="group bg-white p-10 md:p-12 border border-[#0B2A4A]/10 rounded-2xl hover-lift relative overflow-hidden reveal-up stagger-1">
+                        <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-[#F4F6F8] rounded-full opacity-50 group-hover:scale-150 transition-transform duration-700 ease-in-out"></div>
+                        <div class="relative z-10 w-14 h-14 bg-[#0B2A4A] rounded-xl flex items-center justify-center mb-8">
+                            <i class="ph ph-clipboard-text text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 relative z-10">Locação de Equipamentos</h3>
+                        <p class="text-body relative z-10">Substituição imediata com opções atualizadas e calibradas, garantindo que o cuidado ao paciente não sofra pausas durante reparos extensos.</p>
+                        <div class="absolute bottom-0 left-0 w-0 h-1 bg-[#FD121E] group-hover:w-full transition-all duration-500"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DIFFERENTIATORS / TRUST (Macro split) -->
+        <section id="diferenciais" class="py-24 bg-white relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
+
+                    <!-- Sticky Title Area -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-32 reveal-up">
+                        <div class="w-16 h-1 bg-[#FD121E] mb-8"></div>
+                        <h2 class="text-3xl md:text-5xl font-extrabold mb-6 leading-tight">Padrões Rigorosos.<br />Conformidade Absoluta.</h2>
+                        <p class="text-lg text-body mb-8">A SkyMed não apenas conserta; nós diagnosticamos a saúde institucional. Para gestores hospitalares e diretores clínicos, somos o pilar invisível da segurança operacional.</p>
+                        <div class="bg-[#F4F6F8] p-6 rounded-lg border-l-4 border-[#0B2A4A]">
+                            <p class="font-bold text-[#0B2A4A] text-sm">Norma Vigente</p>
+                            <p class="text-sm text-black/70 mt-1">Todos os nossos processos estão alinhados rigorosamente à RDC 509/2021 da ANVISA e documentações de gestão da qualidade ISO.</p>
+                        </div>
+                    </div>
+
+                    <!-- Trust Points Feed -->
+                    <div class="lg:col-span-6 lg:col-start-7 flex flex-col gap-10">
+
+                        <div class="flex gap-6 reveal-up">
+                            <div class="shrink-0 w-12 h-12 bg-[#F4F6F8] rounded-full flex items-center justify-center text-[#FD121E]">
+                                <i class="ph-fill ph-check-circle text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-extrabold mb-2 text-[#0B2A4A]">Competentes & Qualificados</h4>
+                                <p class="text-body">Nossos engenheiros e técnicos biomédicos passam por reciclagem contínua nas fábricas, dominando do suporte básico à alta complexidade de centros cirúrgicos.</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-px bg-gray-200"></div>
+
+                        <div class="flex gap-6 reveal-up">
+                            <div class="shrink-0 w-12 h-12 bg-[#F4F6F8] rounded-full flex items-center justify-center text-[#FD121E]">
+                                <i class="ph-fill ph-shield-check text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-extrabold mb-2 text-[#0B2A4A]">Confiáveis sob Pressão</h4>
+                                <p class="text-body">Em ambientes de UTI e Emergência, o tempo é crítico. Nossa estrutura de plantão e sobreaviso garante estabilidade operacional onde a vida não pode esperar.</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-px bg-gray-200"></div>
+
+                        <div class="flex gap-6 reveal-up">
+                            <div class="shrink-0 w-12 h-12 bg-[#F4F6F8] rounded-full flex items-center justify-center text-[#FD121E]">
+                                <i class="ph-fill ph-handshake text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-extrabold mb-2 text-[#0B2A4A]">Parceiros Estratégicos</h4>
+                                <p class="text-body">Fornecemos dados estruturados. Nossos laudos, relatórios analíticos de falhas e gráficos de desempenho embasam compras assertivas para a diretoria do hospital.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT / MISSION -->
+        <section id="sobre" class="bg-[#0B2A4A] text-white py-24 relative overflow-hidden">
+            <!-- Background element -->
+            <div class="absolute right-0 top-0 w-1/2 h-full bg-[#113861] transform skew-x-12 translate-x-32 hidden lg:block opacity-20"></div>
+
+            <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <div class="relative reveal-up">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Equipe de engenharia clínica analisando relatórios técnicos" class="rounded-2xl shadow-2xl relative z-10">
+                    <div class="absolute -bottom-6 -right-6 w-full h-full border-2 border-[#FD121E] rounded-2xl z-0 hidden md:block"></div>
+                </div>
+
+                <div class="reveal-up stagger-1">
+                    <span class="text-[#FD121E] font-bold tracking-widest uppercase text-sm mb-4 block">Sobre a SkyMed</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold mb-6 text-white leading-tight">Fundada no <br/> compromisso com a vida.</h2>
+                    <p class="text-lg opacity-80 mb-6 leading-relaxed">
+                        Estabelecida em Itaboraí, no Rio de Janeiro, em 2015, a SkyMed nasceu da exigência por um serviço que unisse conhecimento metrológico denso e transparência corporativa no setor hospitalar.
+                    </p>
+                    <p class="text-lg opacity-80 mb-10 leading-relaxed">
+                        Nossa missão é blindar instituições de saúde contra falhas sistêmicas de equipamentos, garantindo que o corpo clínico tenha, sempre, a melhor ferramenta à disposição. Acreditamos que a engenharia, quando feita com ética e precisão, é uma extensão direta do cuidado médico.
+                    </p>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                            <i class="ph ph-map-pin text-[#FD121E] text-xl"></i>
+                        </div>
+                        <span class="font-bold text-lg">Sede Administrativa e Lab: Itaboraí / RJ</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA BAND -->
+        <section id="orcamento" class="bg-[#F4F6F8] py-24">
+            <div class="max-w-4xl mx-auto px-6 text-center reveal-up">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 text-[#0B2A4A]">Pronto para otimizar sua estrutura de equipamentos?</h2>
+                <p class="text-xl text-body mb-10">Entre em contato direto com nossa equipe técnica para um diagnóstico inicial ou envio do seu inventário para cotação.</p>
+
+                <form class="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-[0_20px_40px_-15px_rgba(11,42,74,0.1)] border border-[#0B2A4A]/5 text-left" onsubmit="event.preventDefault();">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-bold text-[#0B2A4A] mb-2" for="nome">Nome Completo / Instituição</label>
+                            <input type="text" id="nome" class="w-full bg-[#F4F6F8] border border-transparent focus:border-[#0B2A4A] focus:bg-white rounded-md px-4 py-3 outline-none transition-all" placeholder="Dr. João Silva / Hosp. Central">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-[#0B2A4A] mb-2" for="contato">Telefone / E-mail</label>
+                            <input type="text" id="contato" class="w-full bg-[#F4F6F8] border border-transparent focus:border-[#0B2A4A] focus:bg-white rounded-md px-4 py-3 outline-none transition-all" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-bold text-[#0B2A4A] mb-2" for="demanda">Descreva a Demanda ou Quantidade de Equipamentos</label>
+                        <textarea id="demanda" rows="3" class="w-full bg-[#F4F6F8] border border-transparent focus:border-[#0B2A4A] focus:bg-white rounded-md px-4 py-3 outline-none transition-all resize-none" placeholder="Ex: Necessito calibração para 12 monitores multiparamétricos e 4 desfibriladores..."></textarea>
+                    </div>
+                    <button class="w-full btn-primary text-center px-6 py-4 rounded-md font-bold text-base shadow-[0_4px_14px_0_rgba(253,18,30,0.39)]">
+                        Enviar Solicitação ao Laboratório
+                    </button>
+                    <p class="text-center text-xs text-black/50 mt-4"><i class="ph ph-lock-key mr-1 align-middle"></i> Seus dados estão seguros e serão utilizados apenas para retorno comercial.</p>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contato" class="bg-[#0B2A4A] text-white pt-20 pb-10 border-t-4 border-[#FD121E]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-16">
+
+                <!-- Brand Col -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-white rounded-sm flex items-center justify-center">
+                            <i class="ph ph-heartbeat text-[#0B2A4A] text-xl font-bold"></i>
+                        </div>
+                        <span class="font-bold text-2xl tracking-tight text-white">SkyMed</span>
+                    </div>
+                    <p class="text-sm opacity-70 leading-relaxed mb-6">
+                        Engenharia clínica de excelência. Confiança, segurança estrutural e rastreabilidade metrológica para instituições de saúde.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FD121E] transition-colors"><i class="ph ph-instagram-logo"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-[#FD121E] transition-colors"><i class="ph ph-linkedin-logo"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links Col -->
+                <div class="lg:col-span-1 lg:pl-10">
+                    <h4 class="font-bold text-lg mb-6 tracking-wide text-white">Estrutura</h4>
+                    <ul class="space-y-4 text-sm opacity-70">
+                        <li><a href="#servicos" class="hover:text-white hover:opacity-100 transition-opacity">Nossos Serviços</a></li>
+                        <li><a href="#diferenciais" class="hover:text-white hover:opacity-100 transition-opacity">Padrões Normativos</a></li>
+                        <li><a href="#sobre" class="hover:text-white hover:opacity-100 transition-opacity">A Empresa Empresarial</a></li>
+                        <li><a href="#orcamento" class="hover:text-white hover:opacity-100 transition-opacity">Área do Cliente</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Col -->
+                <div class="lg:col-span-1">
+                    <h4 class="font-bold text-lg mb-6 tracking-wide text-white">Comunicação Técnica</h4>
+                    <ul class="space-y-4 text-sm opacity-90">
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-envelope-simple text-xl text-[#FD121E] mt-0.5"></i>
+                            <a href="mailto:tecnica@engskymed.com.br" class="hover:underline">tecnica@engskymed.com.br</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-phone text-xl text-[#FD121E] mt-0.5"></i>
+                            <div>
+                                <span class="block">Central de Atendimento</span>
+                                <a href="#" class="font-bold hover:underline">+55 (21) 0000-0000</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-whatsapp-logo text-xl text-[#FD121E] mt-0.5"></i>
+                            <div>
+                                <span class="block">Plantão Whatsapp</span>
+                                <a href="#" class="font-bold hover:underline">+55 (21) 90000-0000</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Location Col -->
+                <div class="lg:col-span-1">
+                    <h4 class="font-bold text-lg mb-6 tracking-wide text-white">Laboratório Matriz</h4>
+                    <ul class="space-y-4 text-sm opacity-90">
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-map-pin-line text-xl text-[#FD121E] mt-0.5 shrink-0"></i>
+                            <address class="not-italic opacity-80">
+                                Av. Principal, Lote 45, Dto. Industrial<br>
+                                Itaboraí - RJ, CEP: 24800-000<br>
+                                Brasil
+                            </address>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-clock text-xl text-[#FD121E] mt-0.5 shrink-0"></i>
+                            <div class="opacity-80">
+                                Seg a Sex: 08h – 17h<br>
+                                <span class="text-xs mt-1 block">Plantão sobreaviso 24/7 para clientes contratuais.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Bottom Foot -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs opacity-50">
+                <p>&copy; 2023 SkyMed Engenharia Clínica. Todos os direitos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:opacity-100 transition-opacity">Política de Privacidade</a>
+                    <a href="#" class="hover:opacity-100 transition-opacity">Termos de Responsabilidade</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTION SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Header Sticky State Logic
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+
+            // Scroll Reveal Architect
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+
+                        // Trigger counter if it contains counters
+                        const counters = entry.target.querySelectorAll('.counter');
+                        counters.forEach(counter => {
+                            const target = +counter.getAttribute('data-target');
+                            const duration = 2000; // ms
+                            const fps = 60;
+                            const frameDuration = 1000 / fps;
+                            const totalFrames = Math.round(duration / frameDuration);
+                            let frame = 0;
+
+                            // Cubic easing out function for premium feel
+                            const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+                            const counterInterval = setInterval(() => {
+                                frame++;
+                                const progress = easeOutCubic(frame / totalFrames);
+                                const currentCount = Math.round(target * progress);
+
+                                // Format number (e.g. 15000 to 15.000)
+                                counter.innerText = currentCount.toLocaleString('pt-BR');
+
+                                if (frame === totalFrames) {
+                                    clearInterval(counterInterval);
+                                    counter.innerText = target.toLocaleString('pt-BR');
+                                }
+                            }, frameDuration);
+                        });
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up, .counter-section').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+import { whatsappLink } from '../data/site';
+const href = whatsappLink('Olá! Gostaria de falar com a equipe da SkyMed sobre engenharia clínica.');
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label="Falar no WhatsApp"
+  class="fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.45)] hover:scale-105 active:scale-95 transition-transform"
+>
+  <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+  <span
+    class="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-50 animate-ping -z-10"
+  ></span>
+</a>

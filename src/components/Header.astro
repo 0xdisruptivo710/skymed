@@ -1,0 +1,118 @@
+---
+import { nav, site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? path === '/' : path.startsWith(href);
+---
+
+<header
+  id="main-header"
+  class="fixed top-0 left-0 w-full z-50 border-b border-[#0B2A4A]/10 bg-white transition-all duration-300"
+>
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2.5 group" aria-label={`${site.name} — ${site.tagline}`}>
+      <span
+        class="w-9 h-9 bg-[#0B2A4A] rounded-md flex items-center justify-center relative overflow-hidden shrink-0"
+      >
+        <span
+          class="absolute w-full h-[2px] bg-[#FD121E] top-0 left-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"
+        ></span>
+        <i class="ph ph-pulse text-white text-xl"></i>
+      </span>
+      <span class="leading-none">
+        <span class="block font-extrabold text-2xl tracking-tight text-[#0B2A4A]">SkyMed</span>
+        <span class="block text-[10px] uppercase tracking-[0.2em] text-[#FD121E] font-bold">Engenharia Clínica</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden md:flex items-center gap-8 text-sm font-semibold">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'nav-link transition-colors hover:text-[#FD121E]',
+              isActive(item.href) ? 'text-[#FD121E]' : 'text-[#0B2A4A]',
+            ]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Desktop CTA -->
+    <div class="hidden md:block">
+      <a
+        href="/contato"
+        class="btn-primary inline-flex items-center justify-center px-6 py-2.5 rounded-md text-sm font-bold shadow-[0_4px_14px_0_rgba(253,18,30,0.39)]"
+      >
+        Solicitar Orçamento
+      </a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      id="menu-toggle"
+      class="md:hidden text-[#0B2A4A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FD121E] rounded p-1"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <i class="ph ph-list text-3xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-t border-[#0B2A4A]/10 bg-white"
+  >
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1 text-base font-semibold">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'py-3 px-2 rounded-md transition-colors hover:bg-[#F4F6F8]',
+              isActive(item.href) ? 'text-[#FD121E]' : 'text-[#0B2A4A]',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/contato"
+        class="btn-primary mt-2 inline-flex items-center justify-center px-6 py-3 rounded-md text-sm font-bold"
+      >
+        Solicitar Orçamento
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Sticky header scrolled state
+  const header = document.getElementById('main-header');
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle('header-scrolled', window.scrollY > 10);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu toggle
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const icon = toggle?.querySelector('i');
+  toggle?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (icon) icon.className = open ? 'ph ph-x text-3xl' : 'ph ph-list text-3xl';
+  });
+</script>
