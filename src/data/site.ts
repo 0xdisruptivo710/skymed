@@ -26,6 +26,16 @@ export const site = {
 
   // Mapa embed (centralizado em Itaboraí/RJ)
   mapsQuery: 'Rua Raimundo de Farias, Ampliação, Itaboraí - RJ, 24808-320',
+
+  // Credenciamento em metrologia legal junto ao IPEM-RJ.
+  ipem: {
+    short: 'Registrada no IPEM-RJ',
+    eyebrow: 'Metrologia legal · IPEM-RJ',
+    title: 'Empresa registrada no IPEM-RJ',
+    text:
+      'A SkyMed é registrada no IPEM-RJ para a manutenção de balanças e esfigmomanômetros — instrumentos sujeitos à metrologia legal, que exigem verificação após cada reparo. Isso assegura medições válidas e em conformidade com a legislação.',
+    instruments: ['Balanças', 'Esfigmomanômetros'],
+  },
 } as const;
 
 export type Site = typeof site;
@@ -100,6 +110,32 @@ export const services = [
       'Atendimento a demandas sazonais',
       'Flexibilidade de prazos',
     ],
+  },
+] as const;
+
+// Modalidades de gestão em engenharia clínica.
+// Conteúdo educativo sobre os modelos do mercado; a SkyMed atua na terceirizada total.
+export const managementModels = [
+  {
+    icon: 'ph-buildings',
+    title: 'Gestão Terceirizada (Total)',
+    text:
+      'A SkyMed assume integralmente a gestão do parque tecnológico do hospital ou clínica — da manutenção e calibração à documentação técnica e ao planejamento, com indicadores e responsabilidade ponta a ponta.',
+    skymed: true,
+  },
+  {
+    icon: 'ph-users-three',
+    title: 'Gestão Mista (Híbrida)',
+    text:
+      'Modelo compartilhado: a engenharia clínica da própria instituição é complementada por uma equipe especializada externa em demandas pontuais ou de maior complexidade.',
+    skymed: false,
+  },
+  {
+    icon: 'ph-hospital',
+    title: 'Gestão Própria (Interna)',
+    text:
+      'A instituição mantém sua própria equipe de engenharia clínica, responsável por gerir internamente todo o parque de equipamentos médico-hospitalares.',
+    skymed: false,
   },
 ] as const;
 

@@ -1,0 +1,63 @@
+---
+import { managementModels } from '../data/site';
+
+interface Props {
+  bg?: 'white' | 'muted';
+}
+const { bg = 'white' } = Astro.props;
+---
+
+<section class:list={['py-24', bg === 'muted' ? 'bg-[#F4F6F8]' : 'bg-white']}>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-2xl mb-14 reveal-up">
+      <span class="text-[#FD121E] font-bold tracking-widest uppercase text-sm mb-4 block">
+        Modelos de gestão
+      </span>
+      <h2 class="text-3xl md:text-4xl font-extrabold leading-tight mb-5">
+        Modalidades de gestão em engenharia clínica.
+      </h2>
+      <p class="text-body text-lg leading-relaxed">
+        Cada instituição tem a sua realidade. Conheça os modelos de gestão do
+        parque tecnológico hospitalar — e como a SkyMed pode assumir essa
+        responsabilidade por você.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {
+        managementModels.map((m) => (
+          <div
+            class:list={[
+              'rounded-2xl p-8 border hover-lift reveal-up relative',
+              m.skymed
+                ? 'bg-[#0B2A4A] border-[#0B2A4A] shadow-xl'
+                : 'bg-white border-[#0B2A4A]/10',
+            ]}
+          >
+            {m.skymed && (
+              <span class="absolute top-6 right-6 text-[10px] font-bold uppercase tracking-widest bg-[#FD121E] text-white px-2.5 py-1 rounded-full">
+                Modelo SkyMed
+              </span>
+            )}
+
+            <div
+              class:list={[
+                'w-14 h-14 rounded-2xl flex items-center justify-center mb-6 text-[#FD121E]',
+                m.skymed ? 'bg-white/10' : 'bg-[#F4F6F8]',
+              ]}
+            >
+              <i class={`ph-fill ${m.icon} text-2xl`} />
+            </div>
+
+            <h3 class:list={['text-xl font-extrabold mb-3', m.skymed ? 'text-white' : 'text-[#0B2A4A]']}>
+              {m.title}
+            </h3>
+            <p class:list={['leading-relaxed', m.skymed ? 'text-white/80' : 'text-body']}>
+              {m.text}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

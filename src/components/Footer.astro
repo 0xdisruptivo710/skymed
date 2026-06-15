@@ -14,10 +14,16 @@ const year = new Date().getFullYear();
           </span>
           <span class="font-extrabold text-2xl tracking-tight text-white">SkyMed</span>
         </div>
-        <p class="text-sm opacity-70 leading-relaxed mb-6">
+        <p class="text-sm opacity-70 leading-relaxed mb-5">
           Soluções completas em engenharia clínica para hospitais e clínicas.
           Confiança, segurança e rastreabilidade desde {site.foundedYear}.
         </p>
+        <div
+          class="inline-flex items-center gap-2 mb-6 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5 text-xs"
+        >
+          <i class="ph-fill ph-seal-check text-[#FD121E] text-base"></i>
+          <span class="opacity-80">{site.ipem.short} · balanças e esfigmomanômetros</span>
+        </div>
         <div class="flex gap-4">
           <a
             href={site.instagram}

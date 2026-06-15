@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import IpemCredential from '../components/IpemCredential.astro';
+import ManagementModels from '../components/ManagementModels.astro';
 import { site, differentiators } from '../data/site';
 
 const mission = [
@@ -110,6 +112,12 @@ const mission = [
       </div>
     </div>
   </section>
+
+  <!-- Modalidades de gestão em engenharia clínica -->
+  <ManagementModels bg="muted" />
+
+  <!-- Credencial IPEM-RJ (metrologia legal) -->
+  <IpemCredential bg="white" />
 
   <!-- CTA -->
   <section class="bg-[#0B2A4A] py-20 text-center relative overflow-hidden">
